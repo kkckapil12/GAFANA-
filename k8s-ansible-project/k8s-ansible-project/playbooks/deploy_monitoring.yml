@@ -1,0 +1,16 @@
+- name: Deploy Monitoring Stack
+  hosts: local
+  tasks:
+
+    - name: Install Helm
+      shell: curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+
+    - name: Add Prometheus repo
+      command: helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+
+    - name: Update Helm repo
+      command: helm repo update
+
+    - name: Install kube-prometheus-stack
+      command: >
+        helm install monitoring prometheus-community/kube-prometheus-stack

@@ -1,0 +1,9 @@
+- name: Label Nodes
+  hosts: local
+  tasks:
+
+    - name: Label app node
+      command: kubectl label node demo-cluster-worker node-type=app --overwrite
+
+    - name: Label monitoring node
+      command: kubectl label node demo-cluster-worker2 node-type=monitor --overwrite

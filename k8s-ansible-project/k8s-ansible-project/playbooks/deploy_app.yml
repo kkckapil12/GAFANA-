@@ -1,0 +1,6 @@
+- name: Deploy Application
+  hosts: local
+  tasks:
+
+    - name: Apply deployment
+      command: kubectl apply -f ../app-deployment.yaml

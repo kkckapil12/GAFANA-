@@ -1,0 +1,6 @@
+- name: Create Kind Cluster
+  hosts: local
+  tasks:
+
+    - name: Create cluster
+      command: kind create cluster --name demo-cluster --config kind-config.yaml

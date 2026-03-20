@@ -1,0 +1,16 @@
+- name: Install Kind & kubectl
+  hosts: local
+  become: yes
+  tasks:
+
+    - name: Download kubectl
+      get_url:
+        url: https://dl.k8s.io/release/stable/bin/linux/amd64/kubectl
+        dest: /usr/local/bin/kubectl
+        mode: '0755'
+
+    - name: Download kind
+      get_url:
+        url: https://kind.sigs.k8s.io/dl/latest/kind-linux-amd64
+        dest: /usr/local/bin/kind
+        mode: '0755'

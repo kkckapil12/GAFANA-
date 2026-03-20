@@ -1,0 +1,13 @@
+grafana:
+  nodeSelector:
+    node-type: monitor
+
+prometheus:
+  prometheusSpec:
+    nodeSelector:
+      node-type: monitor
+
+alertmanager:
+  alertmanagerSpec:
+    nodeSelector:
+      node-type: monitor
